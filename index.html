@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Habit Tracker</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/glassmorphism.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🎯 Habit Tracker Pro</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#tracker" class="nav-link">Tracker</a></li>
+                <li><a href="#goals" class="nav-link">Goals</a></li>
+                <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                <li><a href="#journal" class="nav-link">Journal</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="dashboard-grid">
+                    <!-- Streak Counter Card -->
+                    <div class="glass-card stats-card">
+                        <div class="card-icon">🔥</div>
+                        <div class="card-content">
+                            <h3>Current Streak</h3>
+                            <p class="stat-number" id="streakCount">0</p>
+                            <p class="stat-label">days</p>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Score Card -->
+                    <div class="glass-card stats-card">
+                        <div class="card-icon">⭐</div>
+                        <div class="card-content">
+                            <h3>Monthly Score</h3>
+                            <p class="stat-number" id="monthlyScore">0</p>
+                            <p class="stat-label">%</p>
+                        </div>
+                    </div>
+
+                    <!-- Motivational Quote Card -->
+                    <div class="glass-card quote-card">
+                        <div class="card-icon">💡</div>
+                        <div class="quote-content">
+                            <p id="motivationalQuote" class="quote-text">"Every small step counts towards greatness."</p>
+                            <p id="quoteAuthor" class="quote-author">— Motivation Daily</p>
+                        </div>
+                        <button class="btn-refresh" onclick="refreshQuote()">New Quote</button>
+                    </div>
+                </div>
+
+                <!-- Progress Chart -->
+                <div class="glass-card chart-container">
+                    <h3>Your Progress This Month</h3>
+                    <canvas id="progressChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Tracker Section -->
+            <section id="tracker" class="section">
+                <h2>Monthly Habit Tracker</h2>
+                
+                <!-- Month Tabs -->
+                <div class="month-tabs">
+                    <button class="month-tab active" onclick="switchMonth(0)">January</button>
+                    <button class="month-tab" onclick="switchMonth(1)">February</button>
+                    <button class="month-tab" onclick="switchMonth(2)">March</button>
+                    <button class="month-tab" onclick="switchMonth(3)">April</button>
+                    <button class="month-tab" onclick="switchMonth(4)">May</button>
+                    <button class="month-tab" onclick="switchMonth(5)">June</button>
+                    <button class="month-tab" onclick="switchMonth(6)">July</button>
+                    <button class="month-tab" onclick="switchMonth(7)">August</button>
+                    <button class="month-tab" onclick="switchMonth(8)">September</button>
+                    <button class="month-tab" onclick="switchMonth(9)">October</button>
+                    <button class="month-tab" onclick="switchMonth(10)">November</button>
+                    <button class="month-tab" onclick="switchMonth(11)">December</button>
+                </div>
+
+                <!-- Habits for Month -->
+                <div class="habits-container" id="habitsContainer">
+                    <div class="glass-card habit-card">
+                        <div class="habit-header">
+                            <h4>Add New Habit</h4>
+                            <button class="btn-primary" onclick="showAddHabitModal()">+ Add Habit</button>
+                        </div>
+                        <div id="habitsList" class="habits-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals Section -->
+            <section id="goals" class="section">
+                <h2>Goals</h2>
+                <div class="glass-card goal-card">
+                    <div class="goal-header">
+                        <h3>Your Goals</h3>
+                        <button class="btn-primary" onclick="showAddGoalModal()">+ Add Goal</button>
+                    </div>
+                    <div id="goalsList" class="goals-list"></div>
+                </div>
+            </section>
+
+            <!-- Achievements Section -->
+            <section id="achievements" class="section">
+                <h2>Achievements</h2>
+                <div class="achievements-grid">
+                    <div class="glass-card achievement-badge" id="bronzeAchievement">
+                        <div class="badge-icon">🥉</div>
+                        <h4>Bronze Badge</h4>
+                        <p>Maintain 7-day streak</p>
+                        <div class="badge-progress" id="bronzeProgress"></div>
+                    </div>
+                    <div class="glass-card achievement-badge" id="silverAchievement">
+                        <div class="badge-icon">🥈</div>
+                        <h4>Silver Badge</h4>
+                        <p>Maintain 30-day streak</p>
+                        <div class="badge-progress" id="silverProgress"></div>
+                    </div>
+                    <div class="glass-card achievement-badge" id="goldAchievement">
+                        <div class="badge-icon">🥇</div>
+                        <h4>Gold Badge</h4>
+                        <p>Maintain 100-day streak</p>
+                        <div class="badge-progress" id="goldProgress"></div>
+                    </div>
+                    <div class="glass-card achievement-badge" id="legendAchievement">
+                        <div class="badge-icon">👑</div>
+                        <h4>Legend Badge</h4>
+                        <p>Maintain 365-day streak</p>
+                        <div class="badge-progress" id="legendProgress"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Journal Section -->
+            <section id="journal" class="section">
+                <h2>Reflection Journal</h2>
+                <div class="glass-card journal-card">
+                    <div class="journal-header">
+                        <h3>Today's Reflection</h3>
+                        <p id="journalDate"></p>
+                    </div>
+                    <textarea id="journalEntry" class="journal-textarea" placeholder="Write your thoughts, feelings, and reflections..."></textarea>
+                    <button class="btn-primary" onclick="saveJournalEntry()">Save Entry</button>
+                    <div id="journalHistory" class="journal-history"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Habit -->
+    <div id="addHabitModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAddHabitModal()">&times;</span>
+            <h2>Add New Habit</h2>
+            <form id="addHabitForm">
+                <input type="text" id="habitName" placeholder="Habit name" required>
+                <textarea id="habitDescription" placeholder="Description (optional)"></textarea>
+                <select id="habitCategory">
+                    <option value="health">Health</option>
+                    <option value="fitness">Fitness</option>
+                    <option value="learning">Learning</option>
+                    <option value="productivity">Productivity</option>
+                    <option value="mindfulness">Mindfulness</option>
+                    <option value="other">Other</option>
+                </select>
+                <button type="submit" class="btn-primary">Add Habit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding Goal -->
+    <div id="addGoalModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAddGoalModal()">&times;</span>
+            <h2>Add New Goal</h2>
+            <form id="addGoalForm">
+                <input type="text" id="goalTitle" placeholder="Goal title" required>
+                <textarea id="goalDescription" placeholder="Goal description"></textarea>
+                <input type="date" id="goalDeadline" required>
+                <button type="submit" class="btn-primary">Add Goal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/tracker.js"></script>
+    <script src="js/achievements.js"></script>
+</body>
+</html>
